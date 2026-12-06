@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Open in DcSumm</title>
+<meta name="description" content="A DcSumm project shared by a colleague: open it in DcSumm.">
+<link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="../index.html"><span class="dots"><span style="background:var(--teal)"></span><span style="background:var(--berry)"></span><span style="background:var(--ochre)"></span><span style="background:var(--violet)"></span></span>HBJLabs</a>
+  <nav><a href="../index.html#apps">Apps</a><a href="../privacy/index.html">Privacy</a><a href="mailto:info@hbjlabs.co.za">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<article class="doc">
+<h1>A DcSumm project from a colleague</h1>
+<p id="ok">A colleague shared their department's discharge summary form and firms with you. It holds no patient information. Open it in DcSumm on this phone:</p>
+<p id="bad" hidden>This link is incomplete. Ask your colleague to send it again, or to show you the QR code in DcSumm.</p>
+<p><a id="open" class="play" href="#">Open in DcSumm</a></p>
+<p>Don't have DcSumm yet? It is <a href="../index.html#apps">in testing</a>; ask your colleague how to get it.</p>
+<p class="facts">The project travels in the part of the link after the &ldquo;#&rdquo;. Your browser never sends that part to this website, so we don&rsquo;t receive or keep it.</p>
+</article>
+</main>
+<footer><div class="wrap">
+  <p><a href="../privacy/dcsumm.html">DcSumm privacy</a></p>
+  <p>&copy; 2026 HBJLabs (Pty) Ltd, registration number 2026/855949/07, South Africa. Contact: <a href="mailto:info@hbjlabs.co.za">info@hbjlabs.co.za</a></p>
+</div></footer>
+<script>
+  // Hands the project (after the #) to DcSumm on the phone. Nothing is sent to the server.
+  (function () {
+    var d = location.hash.slice(1);
+    var a = document.getElementById('open');
+    if (!/^1[A-Za-z0-9_-]{20,20000}$/.test(d)) {
+      document.getElementById('ok').hidden = true;
+      document.getElementById('bad').hidden = false;
+      a.style.display = 'none';
+      return;
+    }
+    var android = /Android/i.test(navigator.userAgent);
+    a.href = android
+      ? 'intent://project?d=' + d + '#Intent;scheme=dcsumm;package=com.hbjlabs.dcsumm;end'
+      : 'dcsumm://project?d=' + d;
+  })();
+</script>
+</body>
+</html>
