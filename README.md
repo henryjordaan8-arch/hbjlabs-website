@@ -24,3 +24,4 @@ Privacy links for the Play Console:
 - WardBoard: `/privacy/wardboard.html`
 - LabScan: `/privacy/labscan.html`
 - CallRoster: `/privacy/callroster.html`
+- DcSumm: `/privacy/dcsumm.html`
